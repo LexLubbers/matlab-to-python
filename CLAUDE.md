@@ -2,16 +2,15 @@
 
 ## Project Overview
 
-This repository is a MATLAB-to-Python conversion toolkit with two worked examples:
-1. **Finite Elements** — 1D steady-state heat conduction solver
-2. **Lennard-Jones Simulator** — 3D molecular dynamics in reduced units
+This repository is a MATLAB-to-Python conversion toolkit with a worked example:
+- **Finite Elements** — 1D steady-state heat conduction solver
 
 MATLAB source lives under `matlab/`, Python equivalents under `python/`. Each subfolder mirrors the other.
 
 ## Naming Conventions
 
 - **Functions and variables**: Use `snake_case` in both MATLAB and Python. Keep names identical across languages.
-- **File names**: Mirror MATLAB `.m` files to `.py` files with the same base name (e.g., `compute_forces.m` → `compute_forces.py`).
+- **File names**: Mirror MATLAB `.m` files to `.py` files with the same base name (e.g., `assemble_system.m` → `assemble_system.py`).
 - **Test files**: Prefix with `test_` (e.g., `test_fem.m`, `test_fem.py`).
 
 ## Directory Structure
@@ -45,30 +44,43 @@ scripts/                # Helper scripts (e.g., output comparison)
 3. **Linear solve**: `A\b` → `scipy.sparse.linalg.spsolve(A, b)` (sparse) or `np.linalg.solve(A, b)` (dense).
 4. **Element-wise ops**: `.*` → `*`, `.^` → `**`, `./` → `/` (NumPy arrays are element-wise by default).
 5. **Range**: `1:n` → `range(n)` or `np.arange(n)`. Watch for off-by-one with inclusive MATLAB ranges.
-6. **Modulo (PBC)**: `mod(x, L)` → `np.mod(x, L)` or `x % L`.
-7. **Struct fields**: Use Python dicts or dataclasses.
-8. **`fprintf`**: Use f-strings or `print()`.
-9. **Random numbers**: `rand(m,n)` → `np.random.rand(m, n)`, `randn(m,n)` → `np.random.randn(m, n)`.
+6. **Struct fields**: Use Python dicts or dataclasses.
+7. **`fprintf`**: Use f-strings or `print()`.
 
 ## Common Commands
 
+**macOS / Linux:**
 ```bash
 # Activate virtual environment
 source .venv/bin/activate
 
 # Run Python tests
 pytest python/finite-elements/test_fem.py -v
-pytest python/simulator-lennard-jones/test_lj.py -v
 
-# Run Python main scripts
+# Run Python main script
 python python/finite-elements/main.py
-python python/simulator-lennard-jones/main.py
 
 # Run MATLAB/Octave tests
-octave --no-gui matlab/finite-elements/test_fem.m
-octave --no-gui matlab/simulator-lennard-jones/test_lj.m
+cd matlab/finite-elements && octave --no-gui test_fem.m
 
-# Run MATLAB/Octave main scripts
-octave --no-gui matlab/finite-elements/main.m
-octave --no-gui matlab/simulator-lennard-jones/main.m
+# Run MATLAB/Octave main script
+cd matlab/finite-elements && octave --no-gui main.m
+```
+
+**Windows (PowerShell):**
+```powershell
+# Activate virtual environment
+.venv\Scripts\Activate.ps1
+
+# Run Python tests
+pytest python\finite-elements\test_fem.py -v
+
+# Run Python main script
+python python\finite-elements\main.py
+
+# Run MATLAB/Octave tests
+cd matlab\finite-elements; octave-cli --no-gui test_fem.m
+
+# Run MATLAB/Octave main script
+cd matlab\finite-elements; octave-cli --no-gui main.m
 ```
